@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InsightPulse Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-layout">
+        <aside class="sidebar">
+            <header class="brand">
+                <h1>InsightPulse</h1>
+                <p>Analytics Portal</p>
+            </header>
+            
+            <section class="form-container" aria-labelledby="form-heading">
+                <h2 id="form-heading">Submit Feedback</h2>
+                <form id="feedback-form">
+                    <div class="form-group">
+                        <label for="customer-name">Name</label>
+                        <input type="text" id="customer-name" required placeholder="Jane Doe">
+                    </div>
+                    <div class="form-group">
+                        <label for="customer-email">Email</label>
+                        <input type="email" id="customer-email" required placeholder="jane@example.com">
+                    </div>
+                    <div class="row">
+                        <div class="form-group">
+                            <label for="rating">Rating</label>
+                            <input type="number" id="rating" min="1" max="5" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="category">Category</label>
+                            <select id="category" required>
+                                <option value="" disabled selected>Select...</option>
+                                <option value="UI">UI</option>
+                                <option value="Performance">Performance</option>
+                                <option value="Features">Features</option>
+                                <option value="Support">Support</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="comments">Comments</label>
+                        <textarea id="comments" rows="3" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary">Submit Review</button>
+                    <div id="form-message" aria-live="polite"></div>
+                </form>
+            </section>
+        </aside>
+
+        <main class="dashboard">
+            <div class="dashboard-header">
+                <section class="kpi-strip" aria-label="Key Metrics">
+                    <div class="kpi-card">
+                        <span class="kpi-label">Total Reviews</span>
+                        <span class="kpi-value" id="total-reviews">0</span>
+                    </div>
+                    <div class="kpi-card">
+                        <span class="kpi-label">Avg Rating</span>
+                        <span class="kpi-value" id="average-rating">0.0</span>
+                    </div>
+                    <div class="category-breakdown" id="category-breakdown">
+                        </div>
+                </section>
+
+                <section class="controls-toolbar" aria-label="List Controls">
+                    <div class="search-box">
+                        <input type="text" id="search-input" placeholder="Search keywords..." aria-label="Search comments">
+                    </div>
+                    
+                    <div class="filters">
+                        <span id="rating-label" class="filter-label">Filter Rating:</span>
+                        <div role="group" aria-labelledby="rating-label" class="btn-group">
+                            <button type="button" class="filter-btn active" data-rating="0" aria-pressed="true">All</button>
+                            <button type="button" class="filter-btn" data-rating="5" aria-pressed="false">5★</button>
+                            <button type="button" class="filter-btn" data-rating="4" aria-pressed="false">4★</button>
+                            <button type="button" class="filter-btn" data-rating="3" aria-pressed="false">3★</button>
+                            <button type="button" class="filter-btn" data-rating="2" aria-pressed="false">2★</button>
+                            <button type="button" class="filter-btn" data-rating="1" aria-pressed="false">1★</button>
+                        </div>
+                    </div>
+
+                    <div class="sorting">
+                        <select id="sort-select">
+                            <option value="date">Most Recent</option>
+                            <option value="rating">Highest Rated</option>
+                        </select>
+                    </div>
+                </section>
+            </div>
+
+            <section class="list-container" id="feedback-list" aria-live="polite">
+                </section>
+        </main>
+    </div>
+    <script type="module" src="./dist/main.js"></script>
+</body>
+</html>

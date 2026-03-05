@@ -1,0 +1,12 @@
+{
+  "compilerOptions": {
+    "target": "ES2017",        /* CHANGED: Was ES6. Needs ES2017 for Object.entries */
+    "module": "ESNext",
+    "strict": true,
+    "noImplicitReturns": true,
+    "outDir": "./dist",
+    "rootDir": "./src",
+    "lib": ["ES2017", "DOM"]   /* OPTIONAL: Explicitly ensures DOM and ES2017 features are available */
+  },
+  "include": ["src/**/*"]
+}

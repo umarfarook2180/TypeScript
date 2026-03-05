@@ -1,0 +1,121 @@
+/* =========================
+   Global Reset & Base
+========================= */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  background: linear-gradient(135deg, #f4f6f8, #eef2f7);
+  color: #2c3e50;
+  padding: 24px;
+  line-height: 1.5;
+}
+
+/* =========================
+   Page Header
+========================= */
+h1 {
+  text-align: center;
+  font-size: 28px;
+  margin-bottom: 32px;
+  color: #1f2d3d;
+}
+
+/* =========================
+   Section Cards
+========================= */
+section {
+  background-color: #ffffff;
+  padding: 18px 20px;
+  margin-bottom: 22px;
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+section:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+}
+
+h2 {
+  font-size: 18px;
+  margin-bottom: 12px;
+  color: #34495e;
+}
+
+/* =========================
+   Tables
+========================= */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+  background-color: #ffffff;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+th, td {
+  padding: 10px 12px;
+  text-align: center;
+  font-size: 14px;
+}
+
+th {
+  background: linear-gradient(135deg, #2c3e50, #34495e);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+td {
+  border-bottom: 1px solid #e6e9ee;
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+tbody tr:hover {
+  background-color: #f6f9fc;
+}
+
+/* =========================
+   Inventory Value Highlight
+========================= */
+.value {
+  font-size: 24px;
+  font-weight: 700;
+  color: #27ae60;
+  margin-top: 6px;
+}
+
+/* =========================
+   Responsive Design
+========================= */
+@media (max-width: 768px) {
+  body {
+    padding: 16px;
+  }
+
+  h1 {
+    font-size: 24px;
+  }
+
+  h2 {
+    font-size: 16px;
+  }
+
+  th, td {
+    font-size: 13px;
+    padding: 8px;
+  }
+
+  section {
+    padding: 14px;
+  }
+}

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IntraSync | Team Availability Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Team Member Directory</h1>
+            <p class="subtitle">Workforce Productivity Dashboard | IntraSync Inc.</p>
+        </header>
+
+        <div class="dashboard-grid">
+            <div class="stat-card">
+                <h3>Total Members</h3>
+                <div id="total-members" class="value">5</div>
+            </div>
+            <div class="stat-card">
+                <h3>Avg. Availability</h3>
+                <div id="avg-availability" class="value">64%</div>
+            </div>
+            <div class="stat-card">
+                <h3>Engineering Team</h3>
+                <div id="eng-count" class="value">3</div>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Role & Department</th>
+                        <th>Skills</th>
+                        <th>Availability</th>
+                    </tr>
+                </thead>
+                <tbody id="member-table-body">
+                    </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="dist/teamTracker.js"></script>
+</body>
+</html>

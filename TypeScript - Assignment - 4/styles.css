@@ -1,0 +1,240 @@
+:root {
+    --primary: #4f46e5;
+    --bg-page: #f3f4f6;
+    --bg-panel: #ffffff;
+    --border: #e5e7eb;
+    --text-dark: #111827;
+    --text-light: #6b7280;
+}
+
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-page);
+    color: var(--text-dark);
+    height: 100vh;
+    overflow: hidden; /* Prevents full page scroll */
+}
+
+/* 2-Column Layout */
+.app-layout {
+    display: flex;
+    height: 100vh;
+}
+
+/* Sidebar (Form) */
+.sidebar {
+    width: 350px;
+    background: var(--bg-panel);
+    border-right: 1px solid var(--border);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto; /* Allow form to scroll if screen is short */
+}
+
+.brand h1 { margin: 0; font-size: 1.5rem; color: var(--primary); }
+.brand p { margin: 0 0 2rem 0; color: var(--text-light); }
+
+/* Form Styles */
+.form-group { margin-bottom: 1rem; }
+.row { display: flex; gap: 1rem; }
+.row > div { flex: 1; }
+label { display: block; font-size: 0.875rem; font-weight: 500; margin-bottom: 0.5rem; }
+input, select, textarea {
+    width: 100%; padding: 0.75rem; border: 1px solid var(--border);
+    border-radius: 6px; box-sizing: border-box; font-family: inherit;
+}
+.btn-primary {
+    width: 100%; background: var(--primary); color: white;
+    padding: 0.75rem; border: none; border-radius: 6px;
+    font-weight: 600; cursor: pointer; margin-top: 1rem;
+}
+.btn-primary:hover { background: #4338ca; }
+
+/* Dashboard Main Area */
+.dashboard {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Sticky Header Area */
+.dashboard-header {
+    background: var(--bg-page);
+    padding: 2rem 2rem 1rem 2rem;
+    flex-shrink: 0; /* Prevents crushing */
+    border-bottom: 1px solid var(--border);
+    z-index: 10;
+}
+
+/* KPI Strip */
+.kpi-strip {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+    align-items: center;
+}
+
+.kpi-card {
+    background: white; padding: 1rem; border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1); min-width: 120px;
+}
+.kpi-label { display: block; font-size: 0.8rem; color: var(--text-light); }
+.kpi-value { font-size: 1.5rem; font-weight: 700; color: var(--primary); }
+
+/* Category Pills */
+.category-breakdown { 
+    display: flex; 
+    gap: 0.75rem; 
+    flex-wrap: wrap; 
+}
+
+.stat-pill {
+    /* No border or white bg - use inherited category colors */
+    padding: 0.4rem 0.85rem; 
+    border-radius: 99px;      /* Fully rounded capsule */
+    font-size: 0.8rem; 
+    font-weight: 600; 
+    display: flex; 
+    align-items: center; 
+    gap: 0.5rem;
+    cursor: default;
+    transition: transform 0.2s ease, filter 0.2s;
+}
+
+.stat-pill:hover {
+    transform: translateY(-2px); /* Subtle lift on hover */
+    filter: brightness(0.95);    /* Slight dim to show interaction */
+}
+
+/* The number badge inside the pill */
+.stat-count {
+    background-color: rgba(255, 255, 255, 0.6); /* Semi-transparent white */
+    padding: 0.15rem 0.6rem;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    line-height: 1;
+    color: inherit; /* Keeps the text color matching the category */
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+/* Controls Toolbar */
+.controls-toolbar {
+    display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;
+}
+.search-box { flex: 1; }
+.filters { display: flex; align-items: center; gap: 0.5rem; }
+.filter-label { font-size: 0.85rem; font-weight: 500; }
+
+.btn-group { display: flex; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+.filter-btn {
+    background: white; border: none; padding: 0.5rem 1rem;
+    border-right: 1px solid var(--border); cursor: pointer; font-size: 0.9rem;
+}
+.filter-btn:last-child { border-right: none; }
+.filter-btn.active, .filter-btn[aria-pressed="true"] {
+    background: var(--primary); color: white;
+}
+
+/* Scrollable List Area */
+.list-container {
+    flex: 1; /* Takes remaining space */
+    overflow-y: auto; /* Enables internal scrolling */
+    padding: 1rem 2rem 2rem 2rem;
+}
+
+/* Feedback Cards */
+/* Feedback Cards */
+.feedback-card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    margin-bottom: 1rem;
+    border: 1px solid var(--border);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.feedback-card:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    border-color: #cbd5e1;
+}
+
+/* Card Header: Avatar + Info + Badge */
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 0.75rem;
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+/* Generated Avatar Circle */
+.avatar {
+    width: 40px;
+    height: 40px;
+    background-color: var(--bg-page);
+    color: var(--primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.1rem;
+    border: 1px solid #e0e7ff;
+}
+
+.user-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.author {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--text-dark);
+}
+
+.date {
+    font-size: 0.75rem;
+    color: var(--text-light);
+}
+
+/* Category Badge (reused from pills but smaller) */
+.badge {
+    padding: 0.25rem 0.75rem;
+    border-radius: 6px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+/* Ensure category colors from previous step work here */
+.category-ui { background: #e0f2fe; color: #0284c7; }
+.category-performance { background: #fef3c7; color: #d97706; }
+.category-features { background: #dcfce7; color: #16a34a; }
+.category-support { background: #f3e8ff; color: #9333ea; }
+
+/* Rating Stars */
+.rating-row {
+    color: #f59e0b;
+    font-size: 1.1rem;
+    margin-bottom: 0.75rem;
+    letter-spacing: 2px;
+}
+
+/* Comment Text */
+.comment {
+    color: var(--text-dark);
+    line-height: 1.6;
+    margin: 0;
+    font-size: 0.95rem;
+}
+

@@ -1,0 +1,10 @@
+{
+  "name": "product-inventory-manager",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "serve": "python -m http.server 5500"
+  }
+}
